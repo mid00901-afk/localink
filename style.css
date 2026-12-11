@@ -1,0 +1,89 @@
+/* Paleta estricta: Negro (#050505), Azul (#0055FF), Rojo (#E60026) y Blanco (#FFFFFF) */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #FFFFFF;
+    color: #050505;
+    overflow-x: hidden;
+}
+
+/* Ajuste exacto a la pantalla inicial (100dvh menos 64px del menú superior) */
+.hero-viewport {
+    min-height: calc(100vh - 64px);
+    min-height: calc(100dvh - 64px);
+}
+
+@media (min-width: 1024px) {
+    .hero-viewport {
+        height: calc(100vh - 64px);
+        height: calc(100dvh - 64px);
+        max-height: 920px;
+        min-height: 540px;
+    }
+}
+
+/* Tipografía fluida para adaptarse a laptops (1366x768) y monitores grandes (1920x1080) */
+.fluid-h1 {
+    font-size: clamp(1.65rem, 3.1vw, 3.1rem);
+    line-height: 1.12;
+}
+.fluid-sub {
+    font-size: clamp(0.875rem, 1.15vw, 1.125rem);
+}
+
+/* Efectos de brillo corporativos */
+.glow-blue {
+    box-shadow: 0 0 22px rgba(0, 85, 255, 0.32);
+}
+.glow-blue-hover:hover {
+    box-shadow: 0 0 32px rgba(0, 85, 255, 0.65);
+}
+.glow-red {
+    box-shadow: 0 0 22px rgba(230, 0, 38, 0.42);
+}
+.glow-red-hover:hover {
+    box-shadow: 0 0 34px rgba(230, 0, 38, 0.75);
+}
+
+/* Cuadrícula tecnológica sutil */
+.bg-tech-grid {
+    background-image: 
+        linear-gradient(to right, rgba(0, 85, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 85, 255, 0.08) 1px, transparent 1px);
+    background-size: 36px 36px;
+}
+
+/* Transición suave entre diapositivas del carrusel */
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(28px);
+    transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.55s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.hero-slide.active {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* Animaciones de ruta y pines */
+@keyframes pulsePin {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.22); opacity: 0.78; }
+}
+.animate-pin {
+    animation: pulsePin 2.2s infinite ease-in-out;
+}
+
+@keyframes dashRoute {
+    to { stroke-dashoffset: -36; }
+}
+.animate-route {
+    stroke-dasharray: 8 6;
+    animation: dashRoute 1.4s linear infinite;
+}

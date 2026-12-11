@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Localink | Logística y Gestión Digital para Emprendedores</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#050505',
+                            dark: '#0A0A0A',
+                            blue: '#0055FF',
+                            red: '#E60026',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Estilos Personalizados -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased selection:bg-[#E60026] selection:text-white">
+
+    <!-- =====================================================================
+         1. BARRA DE NAVEGACIÓN FIJA (64px DE ALTURA EXACTA) - NEGRO (#050505)
+    ====================================================================== -->
+    <header class="sticky top-0 z-50 h-16 bg-[#050505]/95 backdrop-blur-md border-b border-[#0055FF]/35">
+        <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            
+            <!-- Logotipo Oficial Localink (Circuito + Pin + Flecha) -->
+            <a href="#inicio" class="flex items-center gap-2.5 group focus:outline-none">
+                <svg class="w-9 h-9 sm:w-10 sm:h-10 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="6" y1="8" x2="58" y2="56" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#0055FF"/>
+                            <stop offset="100%" stop-color="#E60026"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M4 18H14M4 26H12M4 34H14M4 42H11" stroke="#0055FF" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="4" cy="18" r="2" fill="#0055FF"/>
+                    <circle cx="4" cy="34" r="2" fill="#E60026"/>
+                    <path d="M18 10V46C18 48.2091 19.7909 50 22 50H48" stroke="url(#logoGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M44 42L56 50L44 58V42Z" fill="#E60026"/>
+                    <path d="M36 10C29.3726 10 24 15.3726 24 22C24 30.25 36 41 36 41C36 41 48 30.25 48 22C48 15.3726 42.6274 10 36 10Z" fill="url(#logoGrad)"/>
+                    <circle cx="36" cy="22" r="4.5" fill="#050505"/>
+                    <path d="M50 22H58M49 30H56" stroke="#E60026" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="59" cy="22" r="2" fill="#E60026"/>
+                    <circle cx="57" cy="30" r="2" fill="#0055FF"/>
+                </svg>
+                <div class="flex flex-col">
+                    <span class="text-xl sm:text-2xl font-black tracking-tight leading-none">
+                        <span class="text-[#0055FF]">local</span><span class="text-[#E60026]">ink</span>
+                    </span>
+                    <span class="text-[8px] sm:text-[9px] font-bold tracking-[0.22em] text-white/80 uppercase mt-0.5">
+                        LOGÍSTICA Y GESTIÓN
+                    </span>
+                </div>
+            </a>
+
+            <!-- Enlaces Desktop -->
+            <nav class="hidden md:flex items-center space-x-7">
+                <a href="#inicio" class="text-xs lg:text-sm font-bold text-[#0055FF] hover:text-white transition-colors">Inicio</a>
+                <a href="#propuesta" class="text-xs lg:text-sm font-medium text-white/90 hover:text-[#0055FF] transition-colors">Propuesta</a>
+                <a href="#servicios" class="text-xs lg:text-sm font-medium text-white/90 hover:text-[#0055FF] transition-colors">Servicios</a>
+                <a href="#como-funciona" class="text-xs lg:text-sm font-medium text-white/90 hover:text-[#E60026] transition-colors">Cómo Funciona</a>
+                <a href="#equipo" class="text-xs lg:text-sm font-medium text-white/90 hover:text-[#0055FF] transition-colors">Equipo</a>
+                <a href="#contacto" class="text-xs lg:text-sm font-medium text-white/90 hover:text-[#E60026] transition-colors">Contacto</a>
+                <!-- Acceso directo al subapartado Admin -->
+                <a id="nav-admin-link" href="#admin" class="hidden items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#E60026]/20 text-[#E60026] border border-[#E60026] hover:bg-[#E60026] hover:text-white transition-colors">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Panel Admin</span>
+                </a>
+            </nav>
+
+            <!-- Botón CTA y Menú Móvil -->
+            <div class="flex items-center gap-2.5">
+                <a href="#contacto" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-full text-xs lg:text-sm font-bold text-white bg-[#E60026] hover:bg-[#FF1A3C] glow-red transition-all duration-300">
+                    Comenzar ahora
+                </a>
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg text-white hover:bg-white/10 border border-white/15">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#050505] border-b border-[#0055FF]/40 px-4 pt-2 pb-5 space-y-1.5 shadow-2xl">
+            <a href="#inicio" class="block px-3 py-2 rounded-lg text-sm font-bold text-[#0055FF] bg-white/5">Inicio</a>
+            <a href="#propuesta" class="block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/5">Propuesta de Valor</a>
+            <a href="#servicios" class="block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/5">Servicios</a>
+            <a href="#como-funciona" class="block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/5">Cómo Funciona</a>
+            <a href="#equipo" class="block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/5">Equipo Fundador</a>
+            <a href="#contacto" class="block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/5">Contacto</a>
+            <a id="mobile-admin-link" href="#admin" class="hidden px-3 py-2 rounded-lg text-sm font-extrabold text-[#E60026] bg-[#E60026]/10 border border-[#E60026]/40">
+                <i class="fa-solid fa-shield-halved mr-1.5"></i> Subapartado Administrador
+            </a>
+            <div class="pt-2">
+                <a href="#contacto" class="block w-full text-center px-4 py-2.5 rounded-full text-sm font-bold text-white bg-[#E60026]">
+                    Comenzar ahora
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. HERO CAROUSEL AJUSTADO AL 100% DE LA PANTALLA (100dvh - 64px)
+    ====================================================================== -->
+    <section id="inicio" class="hero-viewport relative bg-[#050505] bg-tech-grid text-white overflow-hidden border-b-4 border-[#0055FF] flex flex-col justify-between py-3 sm:py-5 lg:py-6">
+        
+        <!-- Resplandores ambientales en Azul y Rojo -->
+        <div class="pointer-events-none absolute -top-20 -left-20 w-80 h-80 rounded-full bg-[#0055FF]/15 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-20 -right-20 w-80 h-80 rounded-full bg-[#E60026]/15 blur-3xl"></div>
+
+        <!-- Contenedor Central del Barrido de Imágenes -->
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 lg:px-12 flex-1 flex items-center relative my-auto">
+            
+            <!-- Flecha Izquierda Flotante en Desktop -->
+            <button id="prev-slide" aria-label="Diapositiva anterior" class="hidden xl:flex absolute -left-2 z-20 w-11 h-11 rounded-full bg-[#0A0A0A]/90 border border-[#0055FF] text-white hover:bg-[#0055FF] transition-all items-center justify-center shadow-lg">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <!-- Flecha Derecha Flotante en Desktop -->
+            <button id="next-slide" aria-label="Siguiente diapositiva" class="hidden xl:flex absolute -right-2 z-20 w-11 h-11 rounded-full bg-[#0A0A0A]/90 border border-[#E60026] text-white hover:bg-[#E60026] transition-all items-center justify-center shadow-lg">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <div id="hero-carousel" class="relative w-full">
+
+                <!-- =========================================================
+                     DIAPOSITIVA 1 (ACTIVA POR DEFECTO): PRIMER DISEÑO APROBADO
+                ========================================================== -->
+                <div class="hero-slide active w-full" data-slide="0">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center">
+                        
+                        <!-- Ilustración Izquierda: Tienda Digital & Circuitos -->
+                        <div class="hidden lg:flex lg:col-span-3 justify-center">
+                            <svg class="w-full max-w-[215px] xl:max-w-[240px] drop-shadow-[0_0_18px_rgba(0,85,255,0.4)]" viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 48H35L50 63H70M0 86H45M0 130H30L45 115H65" stroke="#0055FF" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M0 165H55L70 150" stroke="#E60026" stroke-width="2" stroke-linecap="round"/>
+                                <rect x="65" y="28" width="175" height="126" rx="12" fill="#0A0A0A" stroke="#0055FF" stroke-width="2.5"/>
+                                <line x1="65" y1="52" x2="240" y2="52" stroke="#0055FF" stroke-width="2"/>
+                                <circle cx="80" cy="40" r="3.5" fill="#E60026"/>
+                                <circle cx="92" cy="40" r="3.5" fill="#0055FF"/>
+                                <path d="M95 64H210L218 80H87L95 64Z" fill="#E60026"/>
+                                <rect x="105" y="88" width="95" height="50" rx="8" fill="#050505" stroke="#0055FF" stroke-width="1.5"/>
+                                <path d="M135 104H142L146 120H166L170 108H144" stroke="#0055FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="148" cy="127" r="2.5" fill="#E60026"/>
+                                <circle cx="164" cy="127" r="2.5" fill="#E60026"/>
+                                <circle cx="228" cy="38" r="17" fill="#050505" stroke="#E60026" stroke-width="2"/>
+                                <path d="M228 29C224.13 29 221 32.13 221 36C221 41.25 228 48 228 48C228 48 235 41.25 235 36C235 32.13 231.87 29 228 29Z" fill="#E60026"/>
+                            </svg>
+                        </div>
+
+                        <!-- Centro: Eslogan Oficial y CTA -->
+                        <div class="lg:col-span-6 text-center space-y-3 sm:space-y-4">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-[#0055FF]/20 text-[#0055FF] border border-[#0055FF]/50">
+                                <span class="w-2 h-2 rounded-full bg-[#E60026] animate-ping"></span>
+                                Comercio Electrónico & Logística Local • Mérida
+                            </span>
+                            <h1 class="fluid-h1 font-black tracking-tight text-white">
+                                <span class="text-[#0055FF]">Digitaliza tus ventas,</span> simplifica <span class="text-[#0055FF]">tus entregas</span> y lleva tu negocio al siguiente nivel <span class="text-[#E60026] inline-block">↗</span>
+                            </h1>
+                            <p class="fluid-sub text-white/80 max-w-xl mx-auto">
+                                Desarrollamos tu tienda en línea, gestionamos tus pedidos y coordinamos el empaque y entrega a domicilio en toda la ciudad.
+                            </p>
+                            <div class="pt-1 flex flex-wrap justify-center gap-3">
+                                <a href="#contacto" class="px-7 py-3 rounded-full text-sm sm:text-base font-extrabold text-white bg-[#E60026] hover:bg-[#FF1A3C] glow-red glow-red-hover transition-all duration-300 transform hover:scale-105">
+                                    Comenzar ahora
+                                </a>
+                                <a href="#propuesta" class="px-6 py-3 rounded-full text-sm sm:text-base font-bold text-white border-2 border-[#0055FF] hover:bg-[#0055FF]/20 transition-all duration-300">
+                                    Conocer más
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Ilustración Derecha: Ciudad Isométrica y Pines de Entrega -->
+                        <div class="hidden lg:flex lg:col-span-3 justify-center">
+                            <svg class="w-full max-w-[215px] xl:max-w-[240px] drop-shadow-[0_0_18px_rgba(230,0,38,0.35)]" viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M130 42L235 102L130 162L25 102L130 42Z" fill="#0A0A0A" stroke="#0055FF" stroke-width="2"/>
+                                <path d="M78 72L182 132M182 72L78 132" stroke="#0055FF" stroke-width="1.5" stroke-opacity="0.6"/>
+                                <path d="M115 62L135 51L155 62V102L135 113L115 102V62Z" fill="#050505" stroke="#0055FF" stroke-width="2"/>
+                                <path d="M80 92L98 82L116 92V122L98 132L80 122V92Z" fill="#050505" stroke="#0055FF" stroke-width="2"/>
+                                <path d="M68 107L130 139L192 102" stroke="#E60026" stroke-width="3" class="animate-route"/>
+                                <g class="animate-pin">
+                                    <path d="M68 79C61.9 79 57 83.9 57 90C57 98.2 68 108 68 108C68 108 79 98.2 79 90C79 83.9 74.1 79 68 79Z" fill="#E60026"/>
+                                    <circle cx="68" cy="90" r="3.5" fill="#050505"/>
+                                </g>
+                                <g class="animate-pin" style="animation-delay: 0.7s;">
+                                    <path d="M192 73C185.9 73 181 77.9 181 84C181 92.2 192 102 192 102C192 102 203 92.2 203 84C203 77.9 198.1 73 192 73Z" fill="#E60026"/>
+                                    <circle cx="192" cy="84" r="3.5" fill="#050505"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- 3 Tarjetas Inferiores del Diseño Original -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 mt-5 lg:mt-6">
+                        <div class="bg-[#0A0A0A]/90 border-2 border-[#0055FF] rounded-2xl p-3.5 sm:p-4 text-center glow-blue transition-transform duration-300 hover:-translate-y-1 flex sm:flex-col items-center sm:justify-center gap-3 sm:gap-1.5">
+                            <div class="w-10 h-10 rounded-xl bg-[#0055FF]/15 flex items-center justify-center text-[#0055FF] text-xl shrink-0">
+                                <i class="fa-solid fa-store"></i>
+                            </div>
+                            <div class="text-left sm:text-center">
+                                <h3 class="text-sm sm:text-base font-extrabold text-white">Tiendas en Línea</h3>
+                                <p class="text-[11px] sm:text-xs text-white/70">Catálogo digital profesional activo 24/7</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#0A0A0A]/90 border-2 border-[#E60026] rounded-2xl p-3.5 sm:p-4 text-center glow-red transition-transform duration-300 hover:-translate-y-1 flex sm:flex-col items-center sm:justify-center gap-3 sm:gap-1.5">
+                            <div class="w-10 h-10 rounded-xl bg-[#E60026]/15 flex items-center justify-center text-[#E60026] text-xl shrink-0">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                            </div>
+                            <div class="text-left sm:text-center">
+                                <h3 class="text-sm sm:text-base font-extrabold text-white">Gestión de Pedidos</h3>
+                                <p class="text-[11px] sm:text-xs text-white/70">Orden y control centralizado sin caos</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#0A0A0A]/90 border-2 border-[#E60026] rounded-2xl p-3.5 sm:p-4 text-center glow-red transition-transform duration-300 hover:-translate-y-1 flex sm:flex-col items-center sm:justify-center gap-3 sm:gap-1.5">
+                            <div class="w-10 h-10 rounded-xl bg-[#E60026]/15 flex items-center justify-center text-[#E60026] text-xl shrink-0">
+                                <i class="fa-solid fa-box-open"></i>
+                            </div>
+                            <div class="text-left sm:text-center">
+                                <h3 class="text-sm sm:text-base font-extrabold text-white">Empaque y Entregas Locales</h3>
+                                <p class="text-[11px] sm:text-xs text-white/70">Coordinación puntual a domicilio en Mérida</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =========================================================
+                     DIAPOSITIVA 2: CURIOSIDAD Y SOLUCIÓN EN 3 PASOS
+                ========================================================== -->
+                <div class="hero-slide w-full" data-slide="1">
+                    <div class="max-w-4xl mx-auto text-center space-y-4">
+                        <span class="inline-block px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#E60026]/20 text-[#E60026] border border-[#E60026]/50">
+                            ¿Aún vendes todo por mensajes directos?
+                        </span>
+                        <h2 class="fluid-h1 font-black tracking-tight">
+                            <span class="text-[#0055FF]">¿Vendes por redes sociales</span> <br class="hidden sm:inline">
+                            y <span class="text-[#E60026]">no te da tiempo de entregar?</span>
+                        </h2>
+                        <p class="fluid-sub font-semibold text-[#0055FF]">
+                            Creamos tu tienda en línea, empacamos y entregamos por ti en Mérida
+                        </p>
+                        <div class="pt-1">
+                            <a href="#contacto" class="inline-flex items-center gap-2 px-8 py-3 rounded-full text-sm sm:text-base font-extrabold text-white bg-[#E60026] hover:bg-[#FF1A3C] glow-red transition-all transform hover:scale-105">
+                                Quiero mi tienda hoy
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
+                            <div class="bg-[#0A0A0A] border-2 border-[#0055FF] rounded-2xl p-4 glow-blue">
+                                <div class="w-11 h-11 mx-auto mb-2 rounded-xl bg-[#0055FF]/15 border border-[#0055FF] flex items-center justify-center text-xl text-[#0055FF]">
+                                    <i class="fa-solid fa-laptop-code"></i>
+                                </div>
+                                <p class="text-base font-extrabold">
+                                    <span class="text-[#0055FF]">1. Tu tienda</span> <span class="text-[#E60026]">lista</span>
+                                </p>
+                                <p class="text-xs text-white/70 mt-1">Recibe pedidos automáticos sin responder mil chats</p>
+                            </div>
+
+                            <div class="bg-[#0A0A0A] border-2 border-[#E60026] rounded-2xl p-4 glow-red">
+                                <div class="w-11 h-11 mx-auto mb-2 rounded-xl bg-[#E60026]/15 border border-[#E60026] flex items-center justify-center text-xl text-[#E60026]">
+                                    <i class="fa-solid fa-boxes-packing"></i>
+                                </div>
+                                <p class="text-base font-extrabold">
+                                    <span class="text-[#0055FF]">2. Nosotros</span> <span class="text-[#E60026]">empacamos</span>
+                                </p>
+                                <p class="text-xs text-white/70 mt-1">Preparamos cada orden con cuidado y rapidez</p>
+                            </div>
+
+                            <div class="bg-[#0A0A0A] border-2 border-[#0055FF] rounded-2xl p-4 glow-blue">
+                                <div class="w-11 h-11 mx-auto mb-2 rounded-xl bg-[#0055FF]/15 border border-[#0055FF] flex items-center justify-center text-xl text-[#E60026]">
+                                    <i class="fa-solid fa-truck-fast"></i>
+                                </div>
+                                <p class="text-base font-extrabold">
+                                    <span class="text-[#0055FF]">3. Entrega el</span> <span class="text-[#E60026]">mismo día</span>
+                                </p>
+                                <p class="text-xs text-white/70 mt-1">Reparto local para que no pauses tu producción</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =========================================================
+                     DIAPOSITIVA 3: CONTROL OPERATIVO Y MAPA DE RUTA EN VIVO
+                ========================================================== -->
+                <div class="hero-slide w-full" data-slide="2">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                        <div class="lg:col-span-6 space-y-4 text-center lg:text-left">
+                            <span class="inline-block px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#0055FF]/20 text-[#0055FF] border border-[#0055FF]/50">
+                                Control Total & Logística Inteligente
+                            </span>
+                            <h2 class="fluid-h1 font-black tracking-tight">
+                                <span class="text-[#0055FF]">Tú crea.</span> <br>
+                                <span class="text-[#E60026]">Nosotros vendemos y entregamos.</span>
+                            </h2>
+                            <p class="fluid-sub font-medium text-[#0055FF]">
+                                Capacitación paso a paso en 7 días y 95% de cumplimiento en entregas locales.
+                            </p>
+                            <div class="pt-1 flex flex-wrap justify-center lg:justify-start gap-3">
+                                <a href="#contacto" class="px-7 py-3 rounded-full text-sm sm:text-base font-extrabold text-white bg-[#E60026] hover:bg-[#FF1A3C] glow-red transition-all transform hover:scale-105">
+                                    Solicitar asesoría
+                                </a>
+                                <a href="#como-funciona" class="px-6 py-3 rounded-full text-sm sm:text-base font-bold text-white border border-white/30 hover:border-[#0055FF] transition-colors">
+                                    Ver protocolo de 7 días
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-6">
+                            <div class="bg-[#0A0A0A] border-2 border-[#0055FF] rounded-2xl p-4 glow-blue">
+                                <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-[#E60026]"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-[#0055FF]"></span>
+                                        <span class="text-[11px] font-bold tracking-wider text-white/85 ml-1">PANEL LOCALINK • EN VIVO</span>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#0055FF]/20 text-[#0055FF]">
+                                        95% Cumplimiento
+                                    </span>
+                                </div>
+
+                                <div class="grid grid-cols-3 gap-2.5 my-3">
+                                    <div class="bg-[#050505] border border-[#0055FF]/40 rounded-xl p-2.5">
+                                        <p class="text-[10px] text-white/60">Pedidos Hoy</p>
+                                        <p class="text-lg font-black text-[#0055FF]">18</p>
+                                    </div>
+                                    <div class="bg-[#050505] border border-[#E60026]/40 rounded-xl p-2.5">
+                                        <p class="text-[10px] text-white/60">En Ruta Mérida</p>
+                                        <p class="text-lg font-black text-[#E60026]">12</p>
+                                    </div>
+                                    <div class="bg-[#050505] border border-[#0055FF]/40 rounded-xl p-2.5">
+                                        <p class="text-[10px] text-white/60">Entregados</p>
+                                        <p class="text-lg font-black text-white">100%</p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-[#050505] border border-white/10 rounded-xl p-3">
+                                    <div class="flex justify-between items-center mb-1.5">
+                                        <span class="text-[11px] font-bold text-white/90">Ruta Optimizada • Mérida</span>
+                                        <span class="text-[10px] font-bold text-[#E60026]">● Repartidor activo</span>
+                                    </div>
+                                    <svg class="w-full h-24 sm:h-28" viewBox="0 0 400 110" fill="none">
+                                        <path d="M0 25H400M0 55H400M0 85H400M80 0V110M160 0V110M240 0V110M320 0V110" stroke="#0055FF" stroke-opacity="0.22" stroke-width="1"/>
+                                        <path d="M40 82 L130 82 L130 38 L260 38 L260 68 L355 25" stroke="#E60026" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="animate-route"/>
+                                        <circle cx="40" cy="82" r="6" fill="#0055FF"/>
+                                        <circle cx="40" cy="82" r="2.5" fill="#FFFFFF"/>
+                                        <circle cx="130" cy="38" r="5" fill="#0055FF"/>
+                                        <circle cx="355" cy="25" r="7" fill="#E60026" class="animate-pin"/>
+                                        <circle cx="355" cy="25" r="2.5" fill="#FFFFFF"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =========================================================
+                     DIAPOSITIVA 4: MÉTRICAS DE CONFIANZA Y CREDIBILIDAD
+                ========================================================== -->
+                <div class="hero-slide w-full" data-slide="3">
+                    <div class="max-w-4xl mx-auto text-center space-y-4">
+                        <span class="inline-block px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#0055FF]/20 text-[#0055FF] border border-[#0055FF]/50">
+                            Resultados Medibles para Emprendedores
+                        </span>
+                        <h2 class="fluid-h1 font-black tracking-tight">
+                            <span class="text-[#0055FF]">De vender</span> <span class="text-[#E60026]">por mensaje</span> <span class="text-[#0055FF]">a tener</span> <br class="hidden sm:inline">
+                            <span class="text-[#0055FF]">tu propia</span> <span class="text-[#E60026]">tienda profesional</span>
+                        </h2>
+                        <p class="fluid-sub font-medium text-[#0055FF]">
+                            Sin conocimientos técnicos. Sin perder tiempo en repartos.
+                        </p>
+
+                        <div class="flex flex-wrap justify-center gap-3 pt-1">
+                            <a href="#contacto" class="px-7 py-3 rounded-full text-sm sm:text-base font-extrabold text-white bg-[#E60026] hover:bg-[#FF1A3C] glow-red transition-all transform hover:scale-105">
+                                Explorar ahora
+                            </a>
+                            <a href="#como-funciona" class="px-7 py-3 rounded-full text-sm sm:text-base font-bold text-[#0055FF] border-2 border-[#0055FF] hover:bg-[#0055FF] hover:text-white transition-all">
+                                Ver cómo funciona
+                            </a>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                            <div class="bg-[#0A0A0A] border-2 border-[#0055FF] rounded-2xl p-4 sm:p-5 glow-blue">
+                                <p class="text-3xl sm:text-4xl font-black text-[#0055FF]">7 Días</p>
+                                <p class="text-xs sm:text-sm font-bold text-[#E60026] mt-1">Capacitación total</p>
+                                <p class="text-[11px] text-white/65 mt-1">Aprende a gestionar tu catálogo e inventario</p>
+                            </div>
+
+                            <div class="bg-[#0A0A0A] border-2 border-[#0055FF] rounded-2xl p-4 sm:p-5 glow-blue">
+                                <p class="text-3xl sm:text-4xl font-black text-[#0055FF]">95%</p>
+                                <p class="text-xs sm:text-sm font-bold text-[#E60026] mt-1">Entregas puntuales</p>
+                                <p class="text-[11px] text-white/65 mt-1">Índice auditado de cumplimiento local</p>
+                            </div>
+
+                            <div class="bg-[#0A0A0A] border-2 border-[#0055FF] rounded-2xl p-4 sm:p-5 glow-blue">
+                                <p class="text-3xl sm:text-4xl font-black text-[#0055FF]">100%</p>
+                                <p class="text-xs sm:text-sm font-bold text-[#E60026] mt-1">Control de tu negocio</p>
+                                <p class="text-[11px] text-white/65 mt-1">Autogestión sencilla y respaldo técnico</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Barra Inferior del Hero: Controles del Carrusel + Indicador para Bajar -->
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 pt-2 flex items-center justify-between">
+            <button id="prev-slide-mobile" aria-label="Anterior" class="xl:hidden w-9 h-9 rounded-full bg-[#0A0A0A] border border-[#0055FF] text-white hover:bg-[#0055FF] flex items-center justify-center text-xs">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-6 mx-auto">
+                <div class="flex items-center gap-2.5" id="carousel-dots">
+                    <button class="dot-btn w-9 h-2 rounded-full bg-[#E60026] transition-all duration-300" data-index="0" aria-label="Diseño 1"></button>
+                    <button class="dot-btn w-2.5 h-2 rounded-full bg-white/30 hover:bg-[#0055FF] transition-all duration-300" data-index="1" aria-label="Diseño 2"></button>
+                    <button class="dot-btn w-2.5 h-2 rounded-full bg-white/30 hover:bg-[#0055FF] transition-all duration-300" data-index="2" aria-label="Diseño 3"></button>
+                    <button class="dot-btn w-2.5 h-2 rounded-full bg-white/30 hover:bg-[#0055FF] transition-all duration-300" data-index="3" aria-label="Diseño 4"></button>
+                </div>
+
+                <a href="#propuesta" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-white/75 hover:text-[#0055FF] transition-colors">
+                    <span>Desliza hacia abajo para ver más</span>
+                    <i class="fa-solid fa-angles-down text-[#E60026] animate-bounce"></i>
+                </a>
+            </div>
+
+            <button id="next-slide-mobile" aria-label="Siguiente" class="xl:hidden w-9 h-9 rounded-full bg-[#0A0A0A] border border-[#E60026] text-white hover:bg-[#E60026] flex items-center justify-center text-xs">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. SECCIONES INFORMATIVAS SOBRE FONDO BLANCO (#FFFFFF)
+    ====================================================================== -->
+
+    <!-- SECCIÓN A: PROPUESTA DE VALOR E ILUSTRACIÓN TRICOLOR -->
+    <section id="propuesta" class="py-20 bg-white text-[#050505]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Columna Izquierda: Ilustración Vectorial Tricolor -->
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-3xl p-4 sm:p-6 bg-white border-2 border-[#050505] shadow-[10px_10px_0px_#0055FF]">
+                        <div class="absolute -top-4 right-5 bg-[#E60026] text-white text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full">
+                            100% Enfoque Local • Mérida
+                        </div>
+                        
+                        <svg class="w-full h-auto" viewBox="0 0 600 410" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="70" cy="65" r="24" fill="#0055FF" fill-opacity="0.12"/>
+                            <path d="M495 45H555V105H495V45Z" fill="#0055FF"/>
+                            <path d="M515 65L545 80L515 95V65Z" fill="#E60026"/>
+                            
+                            <!-- Estantería de Paquetes Listos -->
+                            <rect x="45" y="105" width="8" height="235" fill="#0055FF"/>
+                            <rect x="175" y="105" width="8" height="235" fill="#0055FF"/>
+                            <rect x="45" y="155" width="138" height="7" fill="#0055FF"/>
+                            <rect x="45" y="235" width="138" height="7" fill="#0055FF"/>
+                            <rect x="45" y="315" width="138" height="7" fill="#0055FF"/>
+                            
+                            <!-- Cajas Empacadas en Negro con Cinta Roja -->
+                            <rect x="62" y="115" width="48" height="40" rx="4" fill="#050505"/>
+                            <rect x="81" y="115" width="10" height="40" fill="#E60026"/>
+                            <rect x="118" y="122" width="46" height="33" rx="4" fill="#050505"/>
+                            <rect x="136" y="122" width="10" height="33" fill="#0055FF"/>
+                            
+                            <rect x="65" y="190" width="52" height="45" rx="4" fill="#050505"/>
+                            <rect x="86" y="190" width="10" height="45" fill="#E60026"/>
+                            <rect x="124" y="198" width="42" height="37" rx="4" fill="#050505"/>
+                            <rect x="140" y="198" width="10" height="37" fill="#E60026"/>
+
+                            <rect x="72" y="270" width="90" height="45" rx="4" fill="#050505"/>
+                            <rect x="112" y="270" width="10" height="45" fill="#0055FF"/>
+
+                            <!-- Pantalla de Tienda en Línea Localink -->
+                            <rect x="330" y="125" width="215" height="145" rx="14" fill="#FFFFFF" stroke="#050505" stroke-width="5"/>
+                            <rect x="330" y="125" width="215" height="28" rx="10" fill="#050505"/>
+                            <circle cx="348" cy="139" r="4" fill="#E60026"/>
+                            <circle cx="362" cy="139" r="4" fill="#0055FF"/>
+                            
+                            <rect x="350" y="170" width="52" height="65" rx="8" fill="#0055FF"/>
+                            <path d="M366 196H372L375 208H387L390 199H373" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                            
+                            <rect x="414" y="170" width="52" height="65" rx="8" fill="#E60026"/>
+                            <rect x="426" y="185" width="28" height="24" rx="4" fill="#FFFFFF"/>
+                            
+                            <rect x="478" y="170" width="48" height="65" rx="8" fill="#050505"/>
+                            <path d="M490 212L498 198L505 204L514 190" stroke="#0055FF" stroke-width="3" stroke-linecap="round"/>
+
+                            <path d="M180 340H575" stroke="#050505" stroke-width="6" stroke-linecap="round"/>
+                            <circle cx="268" cy="175" r="24" fill="#050505"/>
+                            <circle cx="272" cy="182" r="20" fill="#E60026"/>
+                            <path d="M232 285C232 242 252 215 275 215C298 215 316 242 316 285H232Z" fill="#0055FF"/>
+                            <path d="M280 285H375L392 336H295L280 285Z" fill="#050505"/>
+                            <rect x="275" y="334" width="145" height="6" rx="3" fill="#0055FF"/>
+                            <rect x="435" y="324" width="44" height="12" rx="4" fill="#E60026"/>
+                            <rect x="515" y="302" width="28" height="34" rx="4" fill="#050505"/>
+                            <rect x="515" y="314" width="28" height="8" fill="#0055FF"/>
+                        </svg>
+
+                        <div class="mt-3 bg-[#050505] text-white rounded-2xl p-4 flex items-center justify-between border border-[#E60026]">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-[#0055FF] flex items-center justify-center text-white">
+                                    <i class="fa-solid fa-check-double"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-extrabold">Pedido #1048 Empacado</p>
+                                    <p class="text-xs text-white/75">Listo para entrega a domicilio en Mérida</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-[#E60026] text-[11px] font-extrabold uppercase">En ruta</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Propuesta de Valor -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0055FF]/10 text-[#0055FF] text-xs font-extrabold uppercase tracking-wider">
+                        <i class="fa-solid fa-bolt text-[#E60026]"></i>
+                        Propuesta de Valor
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-[#050505] leading-tight">
+                        Enfócate en <span class="text-[#0055FF]">crear</span>, nosotros operamos tu <span class="text-[#E60026]">tienda y tus envíos</span>
+                    </h2>
+                    <p class="text-base sm:text-lg text-[#050505]/80 leading-relaxed">
+                        Muchos emprendedores administran solos su marca, divididos entre producir, contestar mensajes en redes sociales, empacar y salir a repartir. En <strong>Localink</strong> centralizamos toda tu operación digital y logística para simplificar tu día a día.
+                    </p>
+
+                    <div class="space-y-4 pt-1">
+                        <div class="flex items-start gap-4 p-4 rounded-2xl border-2 border-[#050505]/10 hover:border-[#0055FF] transition-colors">
+                            <div class="w-11 h-11 rounded-xl bg-[#0055FF] text-white flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-clock text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-[#050505]">Ahorro real de tiempo operativo</h3>
+                                <p class="text-sm text-[#050505]/75 mt-0.5">Delegas el empaque y reparto local para no pausar tu producción ni tus ventas.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl border-2 border-[#050505]/10 hover:border-[#E60026] transition-colors">
+                            <div class="w-11 h-11 rounded-xl bg-[#E60026] text-white flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-shield-halved text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-[#050505]">Cero barreras tecnológicas</h3>
+                                <p class="text-sm text-[#050505]/75 mt-0.5">Diseñamos plataformas accesibles y te capacitamos paso a paso para que tengas control total.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl border-2 border-[#050505]/10 hover:border-[#0055FF] transition-colors">
+                            <div class="w-11 h-11 rounded-xl bg-[#050505] text-white flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-star text-[#E60026] text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-[#050505]">Confianza y experiencia profesional</h3>
+                                <p class="text-sm text-[#050505]/75 mt-0.5">Tus clientes compran fácilmente en línea y reciben sus pedidos puntualmente en Mérida.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN B: NUESTROS 3 SERVICIOS PRINCIPALES -->
+    <section id="servicios" class="py-20 bg-white border-t border-[#050505]/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-[#E60026]/10 text-[#E60026] text-xs font-extrabold uppercase tracking-wider">
+                    Nuestros Servicios
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black text-[#050505]">
+                    Soluciones integrales para <span class="text-[#0055FF]">vender en línea</span> y <span class="text-[#E60026]">entregar sin fallas</span>
+                </h2>
+                <p class="text-base text-[#050505]/75">
+                    Combinamos herramientas digitales a tu medida con coordinación logística local en Mérida.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Servicio 1 -->
+                <div class="bg-white rounded-3xl p-8 border-2 border-[#050505] shadow-[6px_6px_0px_#0055FF] flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-[#0055FF] text-white flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h3 class="text-xl font-black text-[#050505] mb-3">
+                            Desarrollo y Administración de Tiendas en Línea
+                        </h3>
+                        <p class="text-sm text-[#050505]/80 leading-relaxed mb-6">
+                            Creamos y activamos tu plataforma digital funcional, diseñada específicamente para las necesidades y presupuesto de un emprendedor.
+                        </p>
+                    </div>
+                    <ul class="space-y-2.5 text-sm font-semibold text-[#050505] border-t border-[#050505]/10 pt-5">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#0055FF]"></i> Catálogo digital organizado</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#0055FF]"></i> Optimizada para dispositivos móviles</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#0055FF]"></i> Soporte técnico y mantenimiento</li>
+                    </ul>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="bg-white rounded-3xl p-8 border-2 border-[#050505] shadow-[6px_6px_0px_#E60026] flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-[#E60026] text-white flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                        </div>
+                        <h3 class="text-xl font-black text-[#050505] mb-3">
+                            Gestión de Pedidos y Empaque Profesional
+                        </h3>
+                        <p class="text-sm text-[#050505]/80 leading-relaxed mb-6">
+                            Centralizamos todas las órdenes recibidas en tu tienda y preparamos cada producto para evitar desorganización o retrasos.
+                        </p>
+                    </div>
+                    <ul class="space-y-2.5 text-sm font-semibold text-[#050505] border-t border-[#050505]/10 pt-5">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#E60026]"></i> Control claro de pedidos e inventario</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#E60026]"></i> Empaque cuidadoso listo para envío</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#E60026]"></i> Atención cordial y ordenada</li>
+                    </ul>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="bg-white rounded-3xl p-8 border-2 border-[#050505] shadow-[6px_6px_0px_#050505] flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-[#050505] text-white flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-route text-[#E60026]"></i>
+                        </div>
+                        <h3 class="text-xl font-black text-[#050505] mb-3">
+                            Coordinación de Entregas Locales en Mérida
+                        </h3>
+                        <p class="text-sm text-[#050505]/80 leading-relaxed mb-6">
+                            Organizamos rutas eficientes de reparto a domicilio dentro de la ciudad con un índice auditado del 95% de cumplimiento puntual.
+                        </p>
+                    </div>
+                    <ul class="space-y-2.5 text-sm font-semibold text-[#050505] border-t border-[#050505]/10 pt-5">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#0055FF]"></i> Cobertura local en Mérida, Yucatán</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#0055FF]"></i> 95% de efectividad en entregas</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#0055FF]"></i> Libera tu tiempo operativo diario</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN C: CÓMO FUNCIONA (PROTOCOLO INTERACTIVO DE 7 DÍAS) -->
+    <section id="como-funciona" class="py-20 bg-white border-t border-[#050505]/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-[#0055FF]/10 text-[#0055FF] text-xs font-extrabold uppercase tracking-wider">
+                    Protocolo Paso a Paso
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black text-[#050505]">
+                    Digitaliza tu negocio y domina tu tienda en <span class="text-[#E60026]">7 días</span>
+                </h2>
+                <p class="text-base text-[#050505]/75">
+                    Haz clic en cada fase para conocer cómo te acompañamos desde la creación hasta tu total autonomía.
+                </p>
+            </div>
+
+            <!-- Pestañas Interactivas -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto mb-8" id="step-tabs">
+                <button class="step-tab text-left p-4 rounded-2xl border-2 border-[#0055FF] bg-[#0055FF] text-white font-bold transition-all" data-step="0">
+                    <span class="block text-xs uppercase opacity-80">Fase 01</span>
+                    <span class="text-sm sm:text-base font-extrabold">Diseño de Tienda</span>
+                </button>
+                <button class="step-tab text-left p-4 rounded-2xl border-2 border-[#050505]/15 bg-white text-[#050505] hover:border-[#E60026] font-bold transition-all" data-step="1">
+                    <span class="block text-xs uppercase text-[#E60026]">Fase 02</span>
+                    <span class="text-sm sm:text-base font-extrabold">Enlace Logístico</span>
+                </button>
+                <button class="step-tab text-left p-4 rounded-2xl border-2 border-[#050505]/15 bg-white text-[#050505] hover:border-[#0055FF] font-bold transition-all" data-step="2">
+                    <span class="block text-xs uppercase text-[#0055FF]">Fase 03</span>
+                    <span class="text-sm sm:text-base font-extrabold">Inducción 7 Días</span>
+                </button>
+                <button class="step-tab text-left p-4 rounded-2xl border-2 border-[#050505]/15 bg-white text-[#050505] hover:border-[#E60026] font-bold transition-all" data-step="3">
+                    <span class="block text-xs uppercase text-[#E60026]">Fase 04</span>
+                    <span class="text-sm sm:text-base font-extrabold">Entregas Locales</span>
+                </button>
+            </div>
+
+            <!-- Tarjeta de Detalle de Fase -->
+            <div class="max-w-4xl mx-auto bg-white border-2 border-[#050505] rounded-3xl p-8 sm:p-10 shadow-[8px_8px_0px_#050505]">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-8 space-y-4">
+                        <span id="step-badge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-[#0055FF]/15 text-[#0055FF]">
+                            Fase 01 • Personalización
+                        </span>
+                        <h3 id="step-title" class="text-2xl sm:text-3xl font-black text-[#050505]">
+                            1. Diagnóstico y creación de tu tienda en línea
+                        </h3>
+                        <p id="step-desc" class="text-base text-[#050505]/80 leading-relaxed">
+                            Configuramos tu plataforma de ventas digital con tu catálogo de productos, precios y métodos de contacto, lista para reemplazar el desorden de vender únicamente por mensajes directos.
+                        </p>
+                        <div id="step-highlight" class="inline-flex items-center gap-2 text-sm font-bold text-[#E60026]">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>Plataforma funcional a la medida de tu emprendimiento</span>
+                        </div>
+                    </div>
+                    <div class="md:col-span-4 flex justify-center">
+                        <div id="step-icon-box" class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-[#050505] border-4 border-[#0055FF] flex items-center justify-center text-4xl sm:text-5xl text-[#0055FF]">
+                            <i id="step-icon" class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN D: EQUIPO DE INGENIERÍA Y FORMULARIO DE DIAGNÓSTICO -->
+    <section id="equipo" class="py-20 bg-white border-t border-[#050505]/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-[#050505] text-white text-xs font-extrabold uppercase tracking-wider">
+                    Respaldo Profesional
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black text-[#050505]">
+                    Conoce al equipo detrás de <span class="text-[#0055FF]">local</span><span class="text-[#E60026]">ink</span>
+                </h2>
+                <p class="text-base text-[#050505]/75">
+                    Atención cordial, cercana y profesional respaldada por Ingenieros en Sistemas Computacionales en Mérida.
+                </p>
+            </div>
+
+            <!-- Tarjetas de Fundadores -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-20">
+                
+                <!-- Pedro Isaac Cordero Vargas -->
+                <div class="bg-white rounded-3xl p-8 border-2 border-[#0055FF] shadow-lg flex flex-col sm:flex-row gap-6 items-start">
+                    <div class="w-16 h-16 rounded-2xl bg-[#050505] border-2 border-[#0055FF] text-[#0055FF] flex items-center justify-center text-2xl font-black shrink-0">
+                        PC
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <h3 class="text-xl font-black text-[#050505]">Pedro Isaac Cordero Vargas</h3>
+                            <p class="text-sm font-bold text-[#0055FF]">Ingeniero en Sistemas Computacionales</p>
+                        </div>
+                        <p class="text-sm text-[#050505]/80 leading-relaxed">
+                            Conocimientos en tecnologías de la información, administración de sistemas y desarrollo de soluciones tecnológicas orientadas a optimizar los procesos empresariales.
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-2.5 text-xs font-bold">
+                            <a href="tel:9999922935" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#050505] text-white hover:bg-[#0055FF] transition-colors">
+                                <i class="fa-solid fa-phone text-[#E60026]"></i> 999 992 2935
+                            </a>
+                            <a href="mailto:Isaacvarvar@gmail.com" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#050505]/25 text-[#050505] hover:border-[#0055FF] transition-colors">
+                                <i class="fa-solid fa-envelope text-[#0055FF]"></i> Isaacvarvar@gmail.com
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dayana Beatriz Osalde Salazar -->
+                <div class="bg-white rounded-3xl p-8 border-2 border-[#E60026] shadow-lg flex flex-col sm:flex-row gap-6 items-start">
+                    <div class="w-16 h-16 rounded-2xl bg-[#050505] border-2 border-[#E60026] text-[#E60026] flex items-center justify-center text-2xl font-black shrink-0">
+                        DS
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <h3 class="text-xl font-black text-[#050505]">Dayana Beatriz Osalde Salazar</h3>
+                            <p class="text-sm font-bold text-[#E60026]">Ingeniera en Sistemas Computacionales</p>
+                        </div>
+                        <p class="text-sm text-[#050505]/80 leading-relaxed">
+                            Experiencia en programación y diseño web. Especialista en desarrollar y mantener plataformas digitales que facilitan la gestión de tiendas en línea y mejoran la experiencia de los usuarios.
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-2.5 text-xs font-bold">
+                            <a href="tel:9992672401" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#050505] text-white hover:bg-[#E60026] transition-colors">
+                                <i class="fa-solid fa-phone text-[#0055FF]"></i> 999 267 2401
+                            </a>
+                            <a href="mailto:dayanasalazar329@gmail.com" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#050505]/25 text-[#050505] hover:border-[#E60026] transition-colors">
+                                <i class="fa-solid fa-envelope text-[#E60026]"></i> dayanasalazar329@gmail.com
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Formulario Interactivo de Contacto -->
+            <div id="contacto" class="max-w-5xl mx-auto rounded-3xl border-2 border-[#050505] overflow-hidden shadow-[10px_10px_0px_#0055FF] grid grid-cols-1 lg:grid-cols-12">
+                <div class="lg:col-span-5 bg-[#050505] text-white p-8 sm:p-10 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-full bg-[#E60026] text-white text-xs font-extrabold uppercase">
+                            Asesoría Inicial
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-black leading-tight">
+                            Comienza hoy con <span class="text-[#0055FF]">local</span><span class="text-[#E60026]">ink</span>
+                        </h3>
+                        <p class="text-sm text-white/80 leading-relaxed">
+                            Déjanos tus datos y te orientaremos de manera amable y clara para activar tu tienda en línea y coordinar tus entregas en Mérida.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-[#0055FF]/20 border border-[#0055FF] flex items-center justify-center text-[#0055FF]">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <span>Mérida, Yucatán, México</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-[#E60026]/20 border border-[#E60026] flex items-center justify-center text-[#E60026]">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <span>Capacitación en 7 días incluida</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-white p-8 sm:p-10">
+                    <form id="diagnostic-form" class="space-y-4">
+                        <div>
+                            <label for="client-name" class="block text-xs font-extrabold uppercase tracking-wider text-[#050505] mb-1">
+                                Tu Nombre o Emprendimiento *
+                            </label>
+                            <input type="text" id="client-name" required placeholder="Ej. Cia Rodríguez / Taller Creativo" class="w-full px-4 py-3 rounded-xl border-2 border-[#050505]/20 focus:border-[#0055FF] focus:outline-none text-sm font-medium text-[#050505]">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="client-phone" class="block text-xs font-extrabold uppercase tracking-wider text-[#050505] mb-1">
+                                    Teléfono / WhatsApp *
+                                </label>
+                                <input type="tel" id="client-phone" required placeholder="999 000 0000" class="w-full px-4 py-3 rounded-xl border-2 border-[#050505]/20 focus:border-[#0055FF] focus:outline-none text-sm font-medium text-[#050505]">
+                            </div>
+                            <div>
+                                <label for="client-service" class="block text-xs font-extrabold uppercase tracking-wider text-[#050505] mb-1">
+                                    Servicio de Interés
+                                </label>
+                                <select id="client-service" class="w-full px-4 py-3 rounded-xl border-2 border-[#050505]/20 focus:border-[#E60026] focus:outline-none text-sm font-medium text-[#050505] bg-white">
+                                    <option value="Tienda en línea + Entregas locales">Tienda en línea + Entregas locales</option>
+                                    <option value="Desarrollo de tienda en línea">Desarrollo de tienda en línea</option>
+                                    <option value="Empaque y entregas en Mérida">Empaque y entregas en Mérida</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="client-msg" class="block text-xs font-extrabold uppercase tracking-wider text-[#050505] mb-1">
+                                ¿Qué productos vendes actualmente?
+                            </label>
+                            <textarea id="client-msg" rows="2" placeholder="Cuéntanos sobre tu negocio..." class="w-full px-4 py-3 rounded-xl border-2 border-[#050505]/20 focus:border-[#0055FF] focus:outline-none text-sm font-medium text-[#050505]"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-[#E60026] hover:bg-[#FF1A3C] text-white font-extrabold text-base shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <span>Solicitar diagnóstico gratuito</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+
+                        <div id="form-feedback" class="hidden p-4 rounded-xl bg-[#050505] text-white border-2 border-[#0055FF] text-sm">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-[#0055FF] text-xl mt-0.5"></i>
+                                <div>
+                                    <p class="font-extrabold text-white" id="feedback-title">¡Solicitud enviada!</p>
+                                    <p class="text-xs text-white/80 mt-1" id="feedback-text"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. SUBAPARTADO EXCLUSIVO DEL ADMINISTRADOR (OCULTO POR DEFECTO)
+    ====================================================================== -->
+    <section id="admin" class="hidden py-20 bg-white text-[#050505] border-t-4 border-[#E60026]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+
+            <div class="bg-[#050505] bg-tech-grid text-white rounded-3xl p-6 sm:p-10 border-2 border-[#0055FF] shadow-[10px_10px_0px_#E60026] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#E60026] text-white">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Subapartado Privado de Administración
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-black tracking-tight">
+                        Centro de Control <span class="text-[#0055FF]">local</span><span class="text-[#E60026]">ink</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-white/80 max-w-2xl">
+                        Gestión operativa interna para Pedro Cordero y Dayana Salazar: seguimiento de prospectos web, control de entregas locales en Mérida y auditoría de metas SMART.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" id="copy-admin-url-btn" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#0A0A0A] text-white border-2 border-[#0055FF] hover:bg-[#0055FF] transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-link"></i>
+                        <span>Copiar URL Admin (#admin)</span>
+                    </button>
+                    <button type="button" id="exit-admin-btn" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-extrabold bg-[#E60026] hover:bg-[#FF1A3C] text-white transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-eye-slash"></i>
+                        <span>Ocultar Panel Admin</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="admin-toast" class="hidden p-4 rounded-2xl bg-[#050505] text-white border-2 border-[#0055FF] shadow-lg flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
+                    <i class="fa-solid fa-circle-check text-[#0055FF] text-lg"></i>
+                    <span id="admin-toast-msg">Operación realizada correctamente.</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-3xl p-6 border-2 border-[#050505] shadow-[6px_6px_0px_#0055FF] space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase text-[#0055FF]">Tiendas Activas</span>
+                        <i class="fa-solid fa-store text-[#0055FF] text-lg"></i>
+                    </div>
+                    <p class="text-3xl font-black text-[#050505]">
+                        <span id="admin-kpi-stores">0</span> <span class="text-sm font-bold text-[#050505]/50">/ 15 meta 6m</span>
+                    </p>
+                    <div class="w-full h-2.5 rounded-full bg-[#050505]/10 overflow-hidden">
+                        <div id="admin-kpi-stores-bar" class="h-full bg-[#0055FF] rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border-2 border-[#050505] shadow-[6px_6px_0px_#E60026] space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase text-[#E60026]">Entregas Mérida</span>
+                        <i class="fa-solid fa-truck-fast text-[#E60026] text-lg"></i>
+                    </div>
+                    <p class="text-3xl font-black text-[#050505]">
+                        <span id="admin-kpi-punctual">100%</span> <span class="text-sm font-bold text-[#050505]/50">meta ≥95%</span>
+                    </p>
+                    <p id="admin-kpi-deliveries-sub" class="text-xs font-semibold text-[#050505]/70">0 envíos registrados este mes</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border-2 border-[#050505] shadow-[6px_6px_0px_#050505] space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase text-[#050505]">Inducción 7 Días</span>
+                        <i class="fa-solid fa-graduation-cap text-[#0055FF] text-lg"></i>
+                    </div>
+                    <p id="admin-kpi-training" class="text-3xl font-black text-[#050505]">100%</p>
+                    <p id="admin-kpi-training-sub" class="text-xs font-semibold text-[#050505]/70">Emprendedores capacitados</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border-2 border-[#050505] shadow-[6px_6px_0px_#0055FF] space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase text-[#0055FF]">Prospectos Web</span>
+                        <i class="fa-solid fa-inbox text-[#E60026] text-lg"></i>
+                    </div>
+                    <p id="admin-kpi-leads" class="text-3xl font-black text-[#050505]">0</p>
+                    <p class="text-xs font-semibold text-[#050505]/70">Solicitudes desde el formulario</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3" id="admin-tabs">
+                <button type="button" data-admin-view="leads" class="admin-tab-btn px-5 py-3 rounded-2xl border-2 border-[#0055FF] bg-[#0055FF] text-white text-xs sm:text-sm font-extrabold transition-all">
+                    <i class="fa-solid fa-users mr-1.5"></i> Prospectos y Diagnósticos
+                </button>
+                <button type="button" data-admin-view="deliveries" class="admin-tab-btn px-5 py-3 rounded-2xl border-2 border-[#050505]/20 bg-white text-[#050505] hover:border-[#E60026] text-xs sm:text-sm font-extrabold transition-all">
+                    <i class="fa-solid fa-boxes-packing mr-1.5"></i> Logística y Entregas Mérida
+                </button>
+                <button type="button" data-admin-view="stores" class="admin-tab-btn px-5 py-3 rounded-2xl border-2 border-[#050505]/20 bg-white text-[#050505] hover:border-[#0055FF] text-xs sm:text-sm font-extrabold transition-all">
+                    <i class="fa-solid fa-store mr-1.5"></i> Tiendas Afiliadas (7 Días)
+                </button>
+            </div>
+
+            <div id="admin-view-leads" class="admin-module bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#050505] shadow-[8px_8px_0px_#050505] space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#050505]/10 pb-4">
+                    <div>
+                        <h3 class="text-xl font-black text-[#050505]">Solicitudes de Emprendedores</h3>
+                        <p class="text-xs sm:text-sm text-[#050505]/75">Cada diagnóstico enviado en la página se guarda aquí automáticamente para darle seguimiento por WhatsApp.</p>
+                    </div>
+                    <select id="admin-lead-filter" class="px-4 py-2 rounded-xl border-2 border-[#050505]/20 text-xs sm:text-sm font-bold text-[#050505] bg-white focus:border-[#0055FF] focus:outline-none">
+                        <option value="ALL">Todos los estados</option>
+                        <option value="Nuevo">Nuevos</option>
+                        <option value="En diagnóstico">En diagnóstico</option>
+                        <option value="Tienda activa">Tienda activa</option>
+                    </select>
+                </div>
+                <div id="admin-leads-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+            </div>
+
+            <div id="admin-view-deliveries" class="admin-module hidden bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#050505] shadow-[8px_8px_0px_#E60026] space-y-6">
+                <div class="border-b border-[#050505]/10 pb-4">
+                    <h3 class="text-xl font-black text-[#050505]">Bitácora de Empaque y Entregas Locales (Mérida)</h3>
+                    <p class="text-xs sm:text-sm text-[#050505]/75">Registra paquetes y actualiza su estado para auditar el cumplimiento puntual del 95%.</p>
+                </div>
+
+                <form id="admin-delivery-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 p-4 rounded-2xl bg-[#050505] text-white">
+                    <input type="text" id="admin-del-brand" required placeholder="Tienda / Marca" class="px-3.5 py-2.5 rounded-xl bg-[#0A0A0A] border border-white/20 text-sm text-white placeholder-white/50 focus:border-[#0055FF] focus:outline-none">
+                    <input type="text" id="admin-del-client" required placeholder="Cliente destino" class="px-3.5 py-2.5 rounded-xl bg-[#0A0A0A] border border-white/20 text-sm text-white placeholder-white/50 focus:border-[#0055FF] focus:outline-none">
+                    <select id="admin-del-zone" class="px-3.5 py-2.5 rounded-xl bg-[#0A0A0A] border border-white/20 text-sm text-white focus:border-[#0055FF] focus:outline-none">
+                        <option value="Zona Norte (Altabrisa / Cholul)">Zona Norte Mérida</option>
+                        <option value="Centro / Paseo de Montejo">Zona Centro Mérida</option>
+                        <option value="Zona Poniente (Caucel / Fco. Montejo)">Zona Poniente Mérida</option>
+                        <option value="Zona Oriente / Sur">Zona Oriente / Sur</option>
+                    </select>
+                    <input type="text" id="admin-del-courier" placeholder="Repartidor (Ej. Ruta 1)" class="px-3.5 py-2.5 rounded-xl bg-[#0A0A0A] border border-white/20 text-sm text-white placeholder-white/50 focus:border-[#0055FF] focus:outline-none">
+                    <button type="submit" class="py-2.5 px-4 rounded-xl bg-[#E60026] hover:bg-[#FF1A3C] text-white font-extrabold text-sm transition-colors">
+                        + Registrar envío
+                    </button>
+                </form>
+
+                <div id="admin-deliveries-list" class="space-y-3"></div>
+            </div>
+
+            <div id="admin-view-stores" class="admin-module hidden bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#050505] shadow-[8px_8px_0px_#0055FF] space-y-6">
+                <div class="border-b border-[#050505]/10 pb-4">
+                    <h3 class="text-xl font-black text-[#050505]">Cartera de Tiendas e Inducción Obligatoria (7 Días)</h3>
+                    <p class="text-xs sm:text-sm text-[#050505]/75">Seguimiento a la meta de 15 emprendimientos activos y su capacitación paso a paso para total autogestión.</p>
+                </div>
+
+                <form id="admin-store-form" class="grid grid-cols-1 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-[#050505] text-white">
+                    <input type="text" id="admin-store-name" required placeholder="Nombre de la tienda" class="px-3.5 py-2.5 rounded-xl bg-[#0A0A0A] border border-white/20 text-sm text-white placeholder-white/50 focus:border-[#0055FF] focus:outline-none">
+                    <input type="text" id="admin-store-owner" required placeholder="Emprendedor(a)" class="px-3.5 py-2.5 rounded-xl bg-[#0A0A0A] border border-white/20 text-sm text-white placeholder-white/50 focus:border-[#0055FF] focus:outline-none">
+                    <select id="admin-store-day" class="px-3.5 py-2.5 rounded-xl bg-[#0A0A0A] border border-white/20 text-sm text-white focus:border-[#0055FF] focus:outline-none">
+                        <option value="1">Inducción: Día 1 / 7</option>
+                        <option value="3">Inducción: Día 3 / 7</option>
+                        <option value="5">Inducción: Día 5 / 7</option>
+                        <option value="7">Completada (Día 7 / 7)</option>
+                    </select>
+                    <button type="submit" class="py-2.5 px-4 rounded-xl bg-[#0055FF] hover:bg-[#0066FF] text-white font-extrabold text-sm transition-colors">
+                        + Agregar tienda
+                    </button>
+                </form>
+
+                <div id="admin-stores-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. PIE DE PÁGINA DE ALTO CONTRASTE (#050505 + AZUL Y ROJO)
+    ====================================================================== -->
+    <footer class="bg-[#050505] text-white border-t-4 border-[#E60026]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+                
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 10V46C18 48.2091 19.7909 50 22 50H48" stroke="#0055FF" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M44 42L56 50L44 58V42Z" fill="#E60026"/>
+                            <path d="M36 10C29.3726 10 24 15.3726 24 22C24 30.25 36 41 36 41C36 41 48 30.25 48 22C48 15.3726 42.6274 10 36 10Z" fill="#E60026"/>
+                            <circle cx="36" cy="22" r="4.5" fill="#050505"/>
+                        </svg>
+                        <div>
+                            <span class="text-2xl font-black tracking-tight">
+                                <span class="text-[#0055FF]">local</span><span class="text-[#E60026]">ink</span>
+                            </span>
+                            <span class="block text-[9px] font-bold tracking-[0.22em] text-white/75 uppercase">
+                                LOGÍSTICA Y GESTIÓN
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-white/80 leading-relaxed">
+                        “Digitaliza tus ventas, simplifica tus entregas y lleva tu negocio al siguiente nivel.”
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="#contacto" aria-label="Instagram" class="w-10 h-10 rounded-full bg-[#0A0A0A] border border-[#0055FF] text-white hover:bg-[#E60026] hover:border-[#E60026] transition-all flex items-center justify-center">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/529999922935" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-[#0A0A0A] border border-[#0055FF] text-white hover:bg-[#0055FF] transition-all flex items-center justify-center">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                        <a href="#contacto" aria-label="Facebook" class="w-10 h-10 rounded-full bg-[#0A0A0A] border border-[#0055FF] text-white hover:bg-[#0055FF] transition-all flex items-center justify-center">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#contacto" aria-label="TikTok" class="w-10 h-10 rounded-full bg-[#0A0A0A] border border-[#E60026] text-white hover:bg-[#E60026] transition-all flex items-center justify-center">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="text-sm font-extrabold uppercase tracking-wider text-[#0055FF]">Explorar</h4>
+                    <ul class="space-y-2 text-sm text-white/80">
+                        <li><a href="#inicio" class="hover:text-[#0055FF] transition-colors">Inicio</a></li>
+                        <li><a href="#propuesta" class="hover:text-[#0055FF] transition-colors">Propuesta de Valor</a></li>
+                        <li><a href="#servicios" class="hover:text-[#E60026] transition-colors">Tiendas y Logística</a></li>
+                        <li><a href="#como-funciona" class="hover:text-[#0055FF] transition-colors">Protocolo de 7 Días</a></li>
+                        <li><a href="#equipo" class="hover:text-[#E60026] transition-colors">Equipo Fundador</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-5 space-y-3">
+                    <h4 class="text-sm font-extrabold uppercase tracking-wider text-[#E60026]">Contacto Directo</h4>
+                    <div class="space-y-3 text-sm">
+                        <div class="p-3 rounded-xl bg-[#0A0A0A] border border-[#0055FF]/40">
+                            <p class="font-bold text-white">Pedro Isaac Cordero Vargas</p>
+                            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-white/75 mt-1">
+                                <a href="tel:9999922935" class="hover:text-[#0055FF]"><i class="fa-solid fa-phone text-[#0055FF] mr-1"></i> 999 992 2935</a>
+                                <a href="mailto:Isaacvarvar@gmail.com" class="hover:text-[#0055FF]"><i class="fa-solid fa-envelope text-[#E60026] mr-1"></i> Isaacvarvar@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-[#0A0A0A] border border-[#E60026]/40">
+                            <p class="font-bold text-white">Dayana Beatriz Osalde Salazar</p>
+                            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-white/75 mt-1">
+                                <a href="tel:9992672401" class="hover:text-[#E60026]"><i class="fa-solid fa-phone text-[#E60026] mr-1"></i> 999 267 2401</a>
+                                <a href="mailto:dayanasalazar329@gmail.com" class="hover:text-[#E60026]"><i class="fa-solid fa-envelope text-[#0055FF] mr-1"></i> dayanasalazar329@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-white/70 flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-[#E60026]"></i>
+                            Mérida, Yucatán, México.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+                <p>&copy; <span id="current-year"></span> <strong class="text-white">Localink</strong> — Logística y Gestión. Todos los derechos reservados.</p>
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#0055FF]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#E60026]"></span>
+                    <span>Tecnología & Logística Local</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
